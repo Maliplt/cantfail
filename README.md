@@ -8,8 +8,6 @@ Find the CI checks that can never go red.
 npx cantfail
 ```
 
-> Not on npm yet. Until then, run it from GitHub: `npx github:Maliplt/cantfail`. The `npx` name and the GitHub Action start to work when it is.
-
 ![cantfail finds 4 of 6 checks in a demo repo that can never fail](assets/demo.svg)
 
 This is real output from the small demo repo in [`scripts/demo.js`](scripts/demo.js). No config, no account. It reads files and changes nothing.
