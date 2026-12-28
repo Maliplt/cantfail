@@ -1,0 +1,60 @@
+{
+  "name": "cantfail",
+  "version": "0.1.0",
+  "description": "Find the CI checks that can never go red.",
+  "type": "module",
+  "bin": {
+    "cantfail": "bin/cantfail.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "bin",
+    "src",
+    "index.d.ts",
+    "action.yml",
+    "docs/RULES.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "docs": "node scripts/rules-doc.js",
+    "demo": "node scripts/demo.js"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "keywords": [
+    "ci",
+    "github-actions",
+    "workflow",
+    "lint",
+    "continue-on-error",
+    "pipefail",
+    "false-positive",
+    "false-green",
+    "npm-scripts",
+    "gitlab-ci",
+    "husky",
+    "code-quality"
+  ],
+  "author": "Maliplt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maliplt/cantfail.git"
+  },
+  "homepage": "https://github.com/Maliplt/cantfail#readme",
+  "bugs": {
+    "url": "https://github.com/Maliplt/cantfail/issues"
+  }
+}

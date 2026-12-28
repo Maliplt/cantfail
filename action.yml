@@ -1,0 +1,24 @@
+name: cantfail
+description: Find the CI checks that can never go red.
+branding:
+  icon: alert-octagon
+  color: red
+inputs:
+  path:
+    description: Folder to look at
+    default: .
+  fail-on:
+    description: Fail on findings of this confidence (high, medium, never)
+    default: high
+  version:
+    description: Version of the npm package
+    default: 0.1.0
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CANTFAIL_PATH: ${{ inputs.path }}
+        CANTFAIL_FAIL_ON: ${{ inputs.fail-on }}
+        CANTFAIL_VERSION: ${{ inputs.version }}
+      run: npx --yes "cantfail@$CANTFAIL_VERSION" "$CANTFAIL_PATH" --github --fail-on "$CANTFAIL_FAIL_ON"
